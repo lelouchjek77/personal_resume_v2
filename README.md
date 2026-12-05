@@ -12,6 +12,7 @@ A responsive, dark single-page portfolio built with plain HTML, CSS, and JavaScr
 ## Personalize before publishing
 
 - Check the email, location, experience dates, LinkedIn, GitHub, and website links in `index.html`.
+- The downloadable resume is `Jericho_Baliwag_Resume.pdf` in this folder. Replace it with an updated PDF using the same filename to keep the download link working.
 - Replace or refine project summaries to reflect what you can publicly share. The current summaries are based on the resume and do not include confidential client information.
 - Add screenshots or live project links only when you have permission and the links are publicly accessible.
 - If you add a profile photo, place the image in this folder and reference it from the HTML.

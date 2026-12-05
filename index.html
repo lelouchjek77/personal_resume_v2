@@ -47,6 +47,75 @@
     .skill-items{display:flex;flex-wrap:wrap;gap:7px}.skill-items span{display:inline-flex;align-items:center;border:1px solid #39463b;border-radius:99px;background:#121914;color:#c2cec3;padding:6px 9px;font-size:11px;line-height:1.4}@media(max-width:390px){.skill-grid{grid-template-columns:1fr}}
     @media(prefers-reduced-motion:reduce){.ai-canvas{display:none}}
   </style>
+
+<style>
+.section-controls {
+  position: fixed;
+  z-index: 30;
+  inset: 50% 18px auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.section-control {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #435143;
+  border-radius: 50%;
+  background: rgba(17, 23, 19, .86);
+  color: var(--green);
+  font: 500 21px/1 var(--sans);
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, .24);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: color .2s, border-color .2s, background .2s, transform .2s, opacity .2s;
+}
+.section-control:hover:not(:disabled) {
+  background: var(--green);
+  border-color: var(--green);
+  color: #0b100b;
+  transform: scale(1.08);
+}
+.section-control:disabled {
+  opacity: .38;
+  cursor: default;
+}
+.section-control:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 4px;
+}
+.section-control-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 760px) {
+  .section-controls {
+    inset: auto 16px 16px auto;
+    gap: 9px;
+    transform: none;
+  }
+  .section-control {
+    width: 42px;
+    height: 42px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-control { transition: none; }
+}
+</style>
 </head>
 <body>
   <div class="site-header">
@@ -175,5 +244,124 @@
       resize();window.addEventListener('resize',resize,{passive:true});draw();
     })();
   </script>
+<script>
+(() => {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) return;
+
+  const animations = {
+    work: [
+      { opacity: 0, transform: 'translateY(30px)' },
+      { opacity: 1, transform: 'translateY(0)' }
+    ],
+    about: [
+      { opacity: 0, transform: 'scale(.97)' },
+      { opacity: 1, transform: 'scale(1)' }
+    ],
+    skills: [
+      { opacity: 0, transform: 'scale(.94)' },
+      { opacity: 1, transform: 'scale(1)' }
+    ],
+    contact: [
+      { opacity: 0, transform: 'translateY(-20px)' },
+      { opacity: 1, transform: 'translateY(0)' }
+    ]
+  };
+  const durations = { work: 1000, about: 1050, skills: 1100, contact: 1150 };
+  const sections = [...document.querySelectorAll('#work, #about, #skills, #contact')];
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const section = entry.target;
+      const name = section.id;
+      if (typeof section.animate === 'function' && animations[name]) {
+        section.animate(animations[name], {
+          duration: durations[name],
+          easing: 'cubic-bezier(.2,.7,.2,1)',
+          fill: 'both'
+        });
+      }
+      observer.unobserve(section);
+    });
+  }, { threshold: 0.01, rootMargin: '0px' });
+
+  sections.forEach((section) => observer.observe(section));
+})();
+</script>
+<nav class="section-controls" aria-label="Section navigation">
+  <button class="section-control" id="previous-section" type="button" aria-label="Previous section" title="Previous section" disabled>
+    <span aria-hidden="true">↑</span><span class="section-control-label">Previous section</span>
+  </button>
+  <button class="section-control" id="next-section" type="button" aria-label="Next section" title="Next section">
+    <span aria-hidden="true">↓</span><span class="section-control-label">Next section</span>
+  </button>
+</nav>
+<script>
+(() => {
+  const previousButton = document.getElementById('previous-section');
+  const nextButton = document.getElementById('next-section');
+  const sections = [
+    document.querySelector('.hero'),
+    document.getElementById('work'),
+    document.getElementById('about'),
+    document.getElementById('skills'),
+    document.getElementById('contact')
+  ].filter(Boolean);
+  if (!previousButton || !nextButton || !sections.length) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let activeIndex = 0;
+  let scrollFrame = 0;
+
+  function findActiveSection() {
+    const marker = window.innerHeight * 0.42;
+    let closestIndex = 0;
+    let closestDistance = Infinity;
+
+    sections.forEach((section, index) => {
+      const rect = section.getBoundingClientRect();
+      const distance = marker < rect.top ? rect.top - marker :
+        marker > rect.bottom ? marker - rect.bottom : 0;
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestIndex = index;
+      }
+    });
+
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3) {
+      return sections.length - 1;
+    }
+    return closestIndex;
+  }
+
+  function updateControls() {
+    activeIndex = findActiveSection();
+    previousButton.disabled = activeIndex === 0;
+    nextButton.disabled = activeIndex === sections.length - 1;
+  }
+
+  function goToSection(index) {
+    const target = sections[index];
+    if (!target) return;
+    activeIndex = index;
+    previousButton.disabled = activeIndex === 0;
+    nextButton.disabled = activeIndex === sections.length - 1;
+    target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  previousButton.addEventListener('click', () => goToSection(activeIndex - 1));
+  nextButton.addEventListener('click', () => goToSection(activeIndex + 1));
+  window.addEventListener('scroll', () => {
+    if (scrollFrame) return;
+    scrollFrame = window.requestAnimationFrame(() => {
+      scrollFrame = 0;
+      updateControls();
+    });
+  }, { passive: true });
+  window.addEventListener('resize', updateControls, { passive: true });
+  updateControls();
+})();
+</script>
 </body>
 </html>

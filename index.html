@@ -52,11 +52,11 @@
 .section-controls {
   position: fixed;
   z-index: 30;
-  inset: 50% 18px auto;
+  inset: auto 22px 22px auto;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
-  transform: translateY(-50%);
+  gap: 10px;
   pointer-events: none;
 }
 .section-control {
@@ -249,40 +249,40 @@
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReducedMotion || !('IntersectionObserver' in window)) return;
 
-  const animations = {
-    work: [
-      { opacity: 0, transform: 'translateY(30px)' },
-      { opacity: 1, transform: 'translateY(0)' }
-    ],
-    about: [
-      { opacity: 0, transform: 'scale(.97)' },
-      { opacity: 1, transform: 'scale(1)' }
-    ],
-    skills: [
-      { opacity: 0, transform: 'scale(.94)' },
-      { opacity: 1, transform: 'scale(1)' }
-    ],
-    contact: [
-      { opacity: 0, transform: 'translateY(-20px)' },
-      { opacity: 1, transform: 'translateY(0)' }
-    ]
-  };
-  const durations = { work: 1000, about: 1050, skills: 1100, contact: 1150 };
   const sections = [...document.querySelectorAll('#work, #about, #skills, #contact')];
+  const animationPlan = {
+    work: { selectors: ['.section-head', '#project-grid .project', '.projects-toggle'], direction: -1, duration: 900, stagger: 70 },
+    about: { selectors: ['.about-grid > div'], direction: 1, duration: 1000, stagger: 120 },
+    skills: { selectors: ['.section-head', '.skill-col'], direction: -1, duration: 950, stagger: 70 },
+    contact: { selectors: ['.contact-box'], direction: 1, duration: 1050, stagger: 0 }
+  };
+
+  function revealSection(section) {
+    const plan = animationPlan[section.id];
+    if (!plan || typeof Element.prototype.animate !== 'function') return;
+
+    const targets = plan.selectors.flatMap((selector) => [...section.querySelectorAll(selector)]);
+    const distance = window.matchMedia('(max-width: 760px)').matches ? 14 : 18;
+
+    targets.forEach((target, index) => {
+      const offset = distance * plan.direction;
+      target.animate([
+        { opacity: 0, transform: 'translateX(' + offset + 'px)' },
+        { opacity: 1, transform: 'translateX(0px)' }
+      ], {
+        duration: plan.duration,
+        delay: index * plan.stagger,
+        easing: 'cubic-bezier(.2,.7,.2,1)',
+        fill: 'both'
+      });
+    });
+  }
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
-      const section = entry.target;
-      const name = section.id;
-      if (typeof section.animate === 'function' && animations[name]) {
-        section.animate(animations[name], {
-          duration: durations[name],
-          easing: 'cubic-bezier(.2,.7,.2,1)',
-          fill: 'both'
-        });
-      }
-      observer.unobserve(section);
+      revealSection(entry.target);
+      observer.unobserve(entry.target);
     });
   }, { threshold: 0.01, rootMargin: '0px' });
 

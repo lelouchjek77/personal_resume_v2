@@ -116,6 +116,40 @@
   .section-control { transition: none; }
 }
 </style>
+  <style>
+    .hero{min-height:calc(100svh - 78px);display:flex;align-items:center;padding:76px 0 68px;background-color:#080b09;background-image:linear-gradient(rgba(159,190,151,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(159,190,151,.035) 1px,transparent 1px);background-size:58px 58px}
+    .hero:before{background:radial-gradient(ellipse at center,rgba(8,11,9,.24) 0%,rgba(8,11,9,.46) 43%,rgba(8,11,9,.22) 74%,rgba(8,11,9,.08) 100%)}
+    .ai-canvas{opacity:.92}.hero-inner{max-width:900px;margin-inline:auto;text-align:center}.hero-kicker{justify-content:center;flex-wrap:wrap}
+    .hero h1{max-width:none;font-size:clamp(48px,7.2vw,88px);line-height:1.04;letter-spacing:-.075em}.hero h1 .intro-line{display:block;color:var(--ink)}.hero h1 .intro-accent{color:var(--green)}
+    .hero-copy{margin:24px auto 27px;max-width:600px}.hero-actions{justify-content:center;flex-wrap:wrap}.hero-note{justify-content:center;margin:52px auto 0;max-width:760px;flex-wrap:wrap}.hero-social{margin-inline:auto;justify-content:center}
+    .hero-kicker{animation:intro-rise .7s .08s both}.hero h1 .intro-line:first-child{animation:intro-rise .85s .2s both}.hero h1 .intro-line:last-child{animation:intro-rise .85s .36s both}.hero-copy{animation:intro-rise .8s .52s both}.hero-actions{animation:intro-rise .8s .66s both}.hero-note{animation:intro-rise .8s .8s both}.hero-social{animation:intro-rise .8s .92s both}
+    @keyframes intro-rise{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+    @media(max-width:760px){.hero{min-height:calc(100svh - 67px);padding:62px 0 48px}.hero h1{font-size:clamp(43px,10vw,64px)}.hero-copy{font-size:15px}.hero-note{gap:18px;margin-top:40px}.hero-social{margin-top:18px}.hero-actions{gap:12px}.hero-actions .button,.hero-actions .resume-link{padding:12px 14px}}
+    @media(max-width:390px){.hero{padding:52px 0 40px}.hero h1{font-size:42px}.hero-kicker{gap:8px}.hero-note{gap:12px}.hero-note strong{font-size:15px}}
+    @media(prefers-reduced-motion:reduce){.hero-kicker,.hero h1 .intro-line,.hero-copy,.hero-actions,.hero-note,.hero-social{animation:none!important;opacity:1;transform:none}}
+  </style>
+  <style>
+    .contact{padding:82px 0 88px;border-top:1px solid var(--line)}
+    .contact-box{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:start;gap:clamp(44px,6vw,82px);padding:18px 0;background:transparent;color:var(--ink)}
+    .contact-content .eyebrow,.contact-form .form-eyebrow{color:var(--muted);margin:0 0 24px} .contact-form .form-eyebrow{color:var(--green)}
+    .contact-content h2{max-width:480px;font:600 clamp(34px,4vw,50px)/1.08 var(--display);letter-spacing:-.065em;margin:0 0 26px}
+    .contact-email-row{display:flex;align-items:center;gap:10px;width:fit-content;max-width:100%;border-bottom:1px solid #526057;padding-bottom:8px}.contact-email{display:inline-block;max-width:100%;color:var(--ink);font:500 clamp(15px,1.8vw,20px) var(--sans);overflow-wrap:anywhere}.contact-email:hover{color:var(--green)}.copy-email-button{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border:1px solid #354138;border-radius:50%;background:#111713;color:#a9b6aa;font:18px var(--sans);cursor:pointer;transition:border-color .2s,color .2s,transform .2s}.copy-email-button:hover{border-color:var(--green);color:var(--green);transform:translateY(-1px)}.copy-email-button.is-copied{background:var(--green);border-color:var(--green);color:#0b100b}.copy-email-button.is-error{border-color:#d97979;color:#ff9b9b}
+    .contact-box .contact-location{margin:18px 0 30px;color:#9aa69c;font-size:14px}
+    .contact-social{display:flex;gap:10px;flex-wrap:wrap}.contact-social a{display:inline-flex;align-items:center;gap:7px;border:1px solid #354138;border-radius:999px;padding:9px 12px;color:#c2cec3;font:11px var(--mono);transition:border-color .2s,color .2s,transform .2s}.contact-social a:hover{transform:translateY(-2px);border-color:var(--green);color:var(--green)}
+    .copy-status{min-height:18px;margin:10px 0 0;color:var(--green);font-size:12px}
+    .contact-form{display:flex;flex-direction:column;align-items:stretch;gap:0}
+    .contact-form h3{font:600 clamp(30px,3.4vw,43px)/1.12 var(--display);letter-spacing:-.055em;margin:0 0 18px;color:var(--ink)}
+    .contact-form input,.contact-form select,.contact-form textarea{width:100%;border:0;border-bottom:1px solid #303c33;border-radius:0;background:transparent;padding:15px 2px;color:var(--ink);font:14px var(--sans)}
+    .contact-form input::placeholder,.contact-form textarea::placeholder{color:#89958c;opacity:1}
+    .contact-form input:-webkit-autofill,.contact-form input:-webkit-autofill:hover,.contact-form input:-webkit-autofill:focus{-webkit-text-fill-color:var(--ink);-webkit-box-shadow:0 0 0 1000px #080b09 inset;caret-color:var(--ink);transition:background-color 99999s ease-out 0s}.contact-form select{color-scheme:dark;cursor:pointer}.contact-form select:invalid{color:#89958c}.contact-form option{background:#111713;color:var(--ink)}
+    .contact-form textarea{resize:vertical;min-height:100px}.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{outline:2px solid var(--green);outline-offset:3px}
+    .contact-box .form-note{margin:13px 0 18px;color:#9aa69c;font-size:12px;line-height:1.6}
+    .contact-submit{align-self:flex-start;display:inline-flex;gap:12px;align-items:center;border:0;border-bottom:1px solid var(--green);background:transparent;color:var(--ink);padding:10px 0;font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:color .2s,gap .2s}
+    .contact-submit:hover{color:var(--green);gap:17px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:760px){.contact{padding:64px 0}.contact-box{grid-template-columns:1fr;gap:42px}.contact-content .eyebrow{margin-bottom:20px}.contact-content h2{font-size:38px}.contact-form h3{font-size:30px}.contact-form .form-eyebrow{margin-bottom:16px}.contact-email-row{width:100%}}
+    @media(prefers-reduced-motion:reduce){.contact-social a,.contact-submit{transition:none}}
+  </style>
 </head>
 <body>
   <div class="site-header">
@@ -130,7 +164,7 @@
   <main id="top">
     <section class="hero"><canvas class="ai-canvas" id="ai-background" aria-hidden="true"></canvas><div class="wrap"><div class="hero-inner">
       <div class="hero-kicker"><span class="status">FULL-STACK DEVELOPER</span><span class="eyebrow">Based in the Philippines</span></div>
-      <h1>Building software<br>for <span>work that matters.</span></h1>
+      <h1 aria-label="Building software for work that matters"><span class="intro-line">Building software</span><span class="intro-line">for <span class="intro-accent">work that matters.</span></span></h1>
       <p class="hero-copy">I’m Jericho, a web developer with 5+ years of experience creating dependable applications, useful APIs, and business systems that make complex work feel simple.</p>
       <div class="hero-actions">
         <a class="button" href="#work">Explore my work <span class="arrow">↓</span></a>
@@ -173,72 +207,91 @@
         <div class="skill-col"><h3>Additional &amp; Training</h3><div class="skill-items"><span>Mobile development (Eclipse)</span><span>Microsoft Office</span><span>C (training exposure)</span><span>Swift (training exposure)</span><span>Eqela (training exposure)</span></div></div>
       </div>
     </div></section>
-    <section class="contact" id="contact"><div class="wrap"><div class="contact-box"><div><div class="eyebrow">Have a project in mind?</div><h2>Let’s make it work.</h2><p>Open to conversations about web development and software projects.</p></div><a class="contact-button" href="mailto:lelouch.jek77@gmail.com">Email Jericho <span class="arrow">↗</span></a></div></div></section>
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="contact-box">
+          <div class="contact-content">
+            <div class="eyebrow">Contact</div>
+            <h2>Let’s build something together.</h2>
+            <div class="contact-email-row">
+              <a class="contact-email" href="mailto:lelouch.jek77@gmail.com">lelouch.jek77@gmail.com</a>
+              <button class="copy-email-button" id="copy-email" type="button" aria-label="Copy email address" title="Copy email address"><span class="copy-icon" aria-hidden="true">⧉</span></button>
+            </div>
+            <p class="contact-location">Negros Occidental, Philippines</p>
+            <div class="contact-social" aria-label="Social links">
+              <a href="https://www.linkedin.com/in/jericho-baliwag-0330413b6" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/lelouchjek77" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+            <span class="sr-only" id="copy-email-status" role="status" aria-live="polite"></span>
+          </div>
+          <form class="contact-form" id="contact-form">
+            <div class="eyebrow form-eyebrow">Project inquiry</div>
+            <h3>Tell me about your project.</h3>
+            <label class="sr-only" for="contact-name">Your name</label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
+            <label class="sr-only" for="contact-email">Email address</label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="Email address" required>
+            <label class="sr-only" for="project-type">Select project type</label>
+            <select id="project-type" name="projectType" required>
+              <option value="" disabled selected>Select project type</option>
+              <option>Web development</option>
+              <option>Business system or API</option>
+              <option>WordPress / CMS</option>
+              <option>Other</option>
+            </select>
+            <label class="sr-only" for="project-message">Tell me about your project</label>
+            <textarea id="project-message" name="message" rows="4" placeholder="Tell me about your project..." spellcheck="false" required></textarea>
+            <p class="form-note">Opens a draft to Jericho. Your mail app chooses the sender; your entered email is included for replies.</p>
+            <button class="contact-submit" type="submit">Start a project <span aria-hidden="true">+</span></button>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
-  <div class="wrap"><footer><span>© <span id="year">2026</span> Jericho Baliwag · Made with care in the Philippines</span></footer></div>
+  <div class="wrap"><footer><span>© <span id="year">2026</span> Jericho Baliwag Portfolio Website</span></footer></div>
   <script>
-    document.getElementById('year').textContent=new Date().getFullYear();
-    const mobileMenu=document.getElementById('mobile-menu');
-    const siteNav=document.getElementById('site-nav');
-    function closeMobileMenu(){
-      mobileMenu.setAttribute('aria-expanded','false');
-      mobileMenu.setAttribute('aria-label','Open navigation');
-      mobileMenu.querySelector('.menu-text').textContent='Menu';
-      mobileMenu.querySelector('.menu-icon').textContent='☰';
-      siteNav.classList.remove('mobile-open');
-    }
-    mobileMenu.addEventListener('click',()=>{
-      const open=mobileMenu.getAttribute('aria-expanded')!=='true';
-      if(!open){closeMobileMenu();return;}
-      mobileMenu.setAttribute('aria-expanded','true');
-      mobileMenu.setAttribute('aria-label','Close navigation');
-      mobileMenu.querySelector('.menu-text').textContent='Close';
-      mobileMenu.querySelector('.menu-icon').textContent='×';
-      siteNav.classList.add('mobile-open');
-    });
-    siteNav.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMobileMenu));
-    document.addEventListener('keydown',event=>{
-      if(event.key==='Escape'&&mobileMenu.getAttribute('aria-expanded')==='true'){
-        closeMobileMenu();mobileMenu.focus();
-      }
-    });
-    const projectGrid=document.getElementById('project-grid');
-    const projectsToggle=document.getElementById('projects-toggle');
-    projectsToggle.addEventListener('click',()=>{
-      const expanded=projectsToggle.getAttribute('aria-expanded')==='true';
-      projectsToggle.setAttribute('aria-expanded',String(!expanded));
-      projectGrid.classList.toggle('is-expanded',!expanded);
-      projectsToggle.querySelector('span').textContent=expanded?'Show all projects (3 more)':'Show fewer projects';
-      projectsToggle.querySelector('.toggle-icon').textContent=expanded?'↓':'↑';
-    });
     (()=>{
       const canvas=document.getElementById('ai-background');
       const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if(!canvas||reduced)return;
       const ctx=canvas.getContext('2d');
-      let width=0,height=0,points=[],frame=0;
-      const spacing=125;
+      if(!ctx)return;
+      let width=0,height=0,frame=0,dpr=1;
+      const palette=['#b5ed79','#85b6b8','#c09a75','#a7c994'];
+      const nodes=[
+        {x:.08,y:.18,label:'R',color:1},{x:.27,y:.10,label:'PHP',color:0},{x:.49,y:.12,label:'HTML',color:2},
+        {x:.85,y:.17,label:'JS',color:0},{x:.94,y:.43,label:'CSS',color:1},{x:.84,y:.78,label:'API',color:0},
+        {x:.64,y:.89,label:'NODE',color:3},{x:.37,y:.87,label:'GIT',color:2},{x:.10,y:.66,label:'SQL',color:1},
+        {x:.06,y:.40,label:'LAR',color:0},{x:.77,y:.30,label:'VUE',color:3}
+      ];
+      const links=[[0,1],[1,2],[2,3],[3,10],[10,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,0],[10,5],[1,9]];
       function resize(){
         const box=canvas.getBoundingClientRect();
-        const dpr=Math.min(window.devicePixelRatio||1,1.5);
+        dpr=Math.min(window.devicePixelRatio||1,1.5);
         width=box.width;height=box.height;
         canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
         ctx.setTransform(dpr,0,0,dpr,0,0);
-        const count=Math.min(85,Math.max(28,Math.round(width*height/14500)));
-        points=Array.from({length:count},()=>({x:Math.random()*width,y:Math.random()*height,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,r:Math.random()*1.5+.7}));
       }
       function draw(){
         ctx.clearRect(0,0,width,height);
-        for(let i=0;i<points.length;i++){
-          const p=points[i];p.x+=p.vx;p.y+=p.vy;
-          if(p.x<0||p.x>width)p.vx*=-1;if(p.y<0||p.y>height)p.vy*=-1;
-          for(let j=i+1;j<points.length;j++){
-            const q=points[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.hypot(dx,dy);
-            if(d<spacing){ctx.strokeStyle=`rgba(157,224,119,${(1-d/spacing)*.19})`;ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}
-          }
-          const pulse=.72+Math.sin(frame*.018+i)*.22;
-          ctx.beginPath();ctx.arc(p.x,p.y,p.r*pulse,0,Math.PI*2);ctx.fillStyle='rgba(196,255,151,.68)';ctx.fill();
-        }
+        const mobile=width<600;
+        const points=nodes.map((node,index)=>({x:node.x*width,y:node.y*height+Math.sin(frame*.012+index*1.7)*(mobile?4:7),label:node.label,color:palette[node.color],index}));
+        ctx.save();ctx.setLineDash([3,9]);ctx.lineWidth=1;
+        links.forEach(([from,to],index)=>{
+          const a=points[from],b=points[to];
+          const shimmer=.2+((Math.sin(frame*.015+index)+1)*.08);
+          ctx.strokeStyle=`rgba(171,196,165,${shimmer})`;
+          ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+        });
+        ctx.restore();
+        points.forEach((point)=>{
+          const size=mobile?27:35,pulse=1+Math.sin(frame*.018+point.index)*.035;
+          ctx.save();ctx.translate(point.x,point.y);ctx.scale(pulse,pulse);
+          ctx.beginPath();ctx.arc(0,0,size/2,0,Math.PI*2);ctx.fillStyle='rgba(14,22,16,.72)';ctx.fill();
+          ctx.lineWidth=1;ctx.strokeStyle=point.color+'88';ctx.stroke();ctx.fillStyle=point.color;
+          ctx.font=`600 ${point.label.length>3?mobile?7:9:mobile?9:11}px "DM Mono", monospace`;
+          ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(point.label,0,1);ctx.restore();
+        });
         frame++;requestAnimationFrame(draw);
       }
       resize();window.addEventListener('resize',resize,{passive:true});draw();
@@ -246,33 +299,54 @@
   </script>
 <script>
 (() => {
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReducedMotion || !('IntersectionObserver' in window)) return;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion || !('IntersectionObserver' in window) || typeof Element.prototype.animate !== 'function') return;
 
-  const sections = [...document.querySelectorAll('#work, #about, #skills, #contact')];
-  const animationPlan = {
-    work: { selectors: ['.section-head', '#project-grid .project', '.projects-toggle'], direction: -1, duration: 900, stagger: 70 },
-    about: { selectors: ['.about-grid > div'], direction: 1, duration: 1000, stagger: 120 },
-    skills: { selectors: ['.section-head', '.skill-col'], direction: -1, duration: 950, stagger: 70 },
-    contact: { selectors: ['.contact-box'], direction: 1, duration: 1050, stagger: 0 }
+  const sectionPlans = {
+    work: {
+      targets: ['.section-head', '#project-grid .project', '.projects-toggle'],
+      keyframes: (index, total, distance) => {
+        const fromLeft = index === 0 || (index > 0 && index < total - 1 && index % 2 === 0);
+        return [
+          { opacity: 0, transform: `translate3d(${fromLeft ? -distance : distance}px, 14px, 0) scale(.985)` },
+          { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' }
+        ];
+      }, duration: 900, stagger: 65
+    },
+    about: {
+      targets: ['.about-grid > div'],
+      keyframes: (index, _total, distance) => [
+        { opacity: 0, transform: `translate3d(${index === 0 ? -distance : distance}px, 0, 0)` },
+        { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+      ], duration: 1000, stagger: 140
+    },
+    skills: {
+      targets: ['.section-head', '.skill-col'],
+      keyframes: (index, _total, distance) => [
+        { opacity: 0, transform: `translate3d(${index % 2 ? distance : -distance}px, 10px, 0)` },
+        { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+      ], duration: 920, stagger: 75
+    },
+    contact: {
+      targets: ['.contact-content', '.contact-form'],
+      keyframes: (index, _total, distance) => [
+        { opacity: 0, transform: `translate3d(${index === 0 ? -distance : distance}px, 8px, 0)` },
+        { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+      ], duration: 1000, stagger: 160
+    }
   };
 
-  function revealSection(section) {
-    const plan = animationPlan[section.id];
-    if (!plan || typeof Element.prototype.animate !== 'function') return;
-
-    const targets = plan.selectors.flatMap((selector) => [...section.querySelectorAll(selector)]);
-    const distance = window.matchMedia('(max-width: 760px)').matches ? 14 : 18;
+  function animateSection(section) {
+    const plan = sectionPlans[section.id];
+    if (!plan) return;
+    const targets = plan.targets.flatMap((selector) => [...section.querySelectorAll(selector)]);
+    const distance = window.matchMedia('(max-width: 760px)').matches ? 13 : 20;
 
     targets.forEach((target, index) => {
-      const offset = distance * plan.direction;
-      target.animate([
-        { opacity: 0, transform: 'translateX(' + offset + 'px)' },
-        { opacity: 1, transform: 'translateX(0px)' }
-      ], {
+      target.animate(plan.keyframes(index, targets.length, distance), {
         duration: plan.duration,
-        delay: index * plan.stagger,
-        easing: 'cubic-bezier(.2,.7,.2,1)',
+        delay: Math.min(index * plan.stagger, 420),
+        easing: 'cubic-bezier(.2, .75, .25, 1)',
         fill: 'both'
       });
     });
@@ -281,12 +355,12 @@
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
-      revealSection(entry.target);
+      animateSection(entry.target);
       observer.unobserve(entry.target);
     });
-  }, { threshold: 0.01, rootMargin: '0px' });
+  }, { threshold: 0.06, rootMargin: '0px 0px -4% 0px' });
 
-  sections.forEach((section) => observer.observe(section));
+  document.querySelectorAll('#work, #about, #skills, #contact').forEach((section) => observer.observe(section));
 })();
 </script>
 <nav class="section-controls" aria-label="Section navigation">
@@ -361,6 +435,78 @@
   }, { passive: true });
   window.addEventListener('resize', updateControls, { passive: true });
   updateControls();
+})();
+</script>
+<script>
+(() => {
+  const emailAddress = 'lelouch.jek77@gmail.com';
+  const copyButton = document.getElementById('copy-email');
+  const copyStatus = document.getElementById('copy-email-status');
+  let copyStatusTimer;
+  if (copyButton && copyStatus) {
+    copyButton.addEventListener('click', async () => {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(emailAddress);
+        } else {
+          const temp = document.createElement('textarea');
+          temp.value = emailAddress;
+          temp.setAttribute('readonly', '');
+          temp.style.position = 'fixed';
+          temp.style.opacity = '0';
+          document.body.appendChild(temp);
+          temp.select();
+          const copied = document.execCommand('copy');
+          temp.remove();
+          if (!copied) throw new Error('Clipboard copy unavailable');
+        }
+        copyStatus.textContent = 'Email address copied to clipboard.';
+        copyButton.classList.remove('is-error');
+        copyButton.classList.add('is-copied');
+        copyButton.querySelector('.copy-icon').textContent = '✓';
+        copyButton.setAttribute('aria-label', 'Email address copied');
+        copyButton.title = 'Copied';
+        window.clearTimeout(copyStatusTimer);
+        copyStatusTimer = window.setTimeout(() => {
+          copyStatus.textContent = '';
+          copyButton.classList.remove('is-copied');
+          copyButton.querySelector('.copy-icon').textContent = '⧉';
+          copyButton.setAttribute('aria-label', 'Copy email address');
+          copyButton.title = 'Copy email address';
+        }, 1800);
+      } catch {
+        copyStatus.textContent = 'Could not copy. Select the email address to copy it manually.';
+        copyButton.classList.add('is-error');
+        copyButton.querySelector('.copy-icon').textContent = '!';
+        copyButton.setAttribute('aria-label', 'Copy failed. Select the email address manually.');
+        copyButton.title = 'Copy failed';
+        window.clearTimeout(copyStatusTimer);
+        copyStatusTimer = window.setTimeout(() => {
+          copyStatus.textContent = '';
+          copyButton.classList.remove('is-error');
+          copyButton.querySelector('.copy-icon').textContent = '⧉';
+          copyButton.setAttribute('aria-label', 'Copy email address');
+          copyButton.title = 'Copy email address';
+        }, 2500);
+      }
+    });
+  }
+
+  const form = document.getElementById('contact-form');
+  if (form) {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const name = String(data.get('name')).trim();
+      const sender = String(data.get('email')).trim();
+      const type = String(data.get('projectType')).trim();
+      const message = String(data.get('message')).trim();
+      const subject = `Portfolio inquiry: ${type}`;
+      const body = `Hi Jericho,\n\n${message}\n\nName: ${name}\nContact email entered: ${sender}\nProject type: ${type}`;
+      window.location.href = `mailto:${emailAddress}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+  }
 })();
 </script>
 </body>

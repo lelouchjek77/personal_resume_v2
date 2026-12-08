@@ -733,5 +733,50 @@
     updateToggle();
   });
 })();
+</script><script>
+(() => {
+  const button = document.getElementById('projects-toggle');
+  const grid = document.getElementById('project-grid');
+  if (!button || !grid) return;
+  const label = button.querySelector('span:not(.toggle-icon)');
+  const icon = button.querySelector('.toggle-icon');
+  button.addEventListener('click', () => {
+    const expanded = grid.classList.toggle('is-expanded');
+    button.setAttribute('aria-expanded', String(expanded));
+    if (label) label.textContent = expanded ? 'Show fewer projects' : 'Show all projects (3 more)';
+    if (icon) icon.textContent = expanded ? '↑' : '↓';
+  });
+})();
+</script><script>
+(() => {
+  const button = document.getElementById('mobile-menu');
+  const nav = document.getElementById('site-nav');
+  if (!button || !nav) return;
+  const label = button.querySelector('.menu-text');
+  const icon = button.querySelector('.menu-icon');
+  const setOpen = (open) => {
+    nav.classList.toggle('mobile-open', open);
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    if (label) label.textContent = open ? 'Close' : 'Menu';
+    if (icon) icon.textContent = open ? '×' : '☰';
+  };
+  button.addEventListener('click', () => setOpen(!nav.classList.contains('mobile-open')));
+  nav.addEventListener('click', (event) => {
+    if (event.target.closest('a')) setOpen(false);
+  });
+  document.addEventListener('click', (event) => {
+    if (!nav.contains(event.target) && !button.contains(event.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && nav.classList.contains('mobile-open')) {
+      setOpen(false);
+      button.focus();
+    }
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 760) setOpen(false);
+  }, { passive: true });
+})();
 </script></body>
 </html>
